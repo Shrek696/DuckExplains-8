@@ -93,6 +93,8 @@ In any modern browser. Nothing to download.
   frontend, backend and databases
 - [Part 9](https://shrek696.github.io/DuckExplains-9/): phishing, 2FA,
   passwords, cookies and VPN
+- [Part 10](https://shrek696.github.io/DuckExplains-10/): data, KPI, dashboards,
+  SQL and charts that trick you
 
 ---
 
