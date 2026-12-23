@@ -91,6 +91,8 @@ In any modern browser. Nothing to download.
   API, error and deploy
 - [Part 7](https://shrek696.github.io/DuckExplains-7/): HTML, CSS, JavaScript,
   frontend, backend and databases
+- [Part 9](https://shrek696.github.io/DuckExplains-9/): phishing, 2FA,
+  passwords, cookies and VPN
 
 ---
 
