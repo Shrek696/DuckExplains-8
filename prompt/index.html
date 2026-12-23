@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck, the robot and the small pictures
+  3. Home button   the way back to the start page
+  4. Card 1        Tell the robot what to do
+  5. Card 2        Prompt = what you tell the AI
+  6. Card 3        What makes it good?
+  7. Card 4        Vague or clear?
+  8. Card 5        Which prompt is better?
+  9. Card 6        Prompt = what you tell the AI
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change "Tap it" and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a prompt? Wake a robot in about 30 seconds.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a prompt?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="robot" viewBox="0 0 200 200">
+      <path d="M100 34V14" stroke="#7d8798" stroke-width="8" stroke-linecap="round"/>
+      <circle class="robot-light" cx="100" cy="13" r="10" fill="#4fdc6b"/>
+      <path d="M44 142Q20 148 22 172M156 142Q180 148 178 172" fill="none" stroke="#7d8798" stroke-width="13" stroke-linecap="round"/>
+      <path d="M76 176V190M124 176V190" stroke="#7d8798" stroke-width="18" stroke-linecap="round"/>
+      <rect x="48" y="118" width="104" height="66" rx="16" fill="#c9d1dc"/>
+      <path d="M48 162C80 170 120 170 152 162V168Q152 184 136 184H64Q48 184 48 168Z" fill="#000" opacity=".17"/>
+      <circle cx="100" cy="146" r="11" fill="#ffd91a"/>
+      <path d="M24 66V90M176 66V90" stroke="#7d8798" stroke-width="13" stroke-linecap="round"/>
+      <rect x="32" y="32" width="136" height="92" rx="26" fill="#c9d1dc"/>
+      <rect x="46" y="48" width="108" height="60" rx="18" fill="#0b0d14"/>
+      <g class="robot-awake">
+        <circle cx="78" cy="72" r="11" fill="#3fd8ff"/>
+        <circle cx="122" cy="72" r="11" fill="#3fd8ff"/>
+        <path d="M82 92Q100 104 118 92" fill="none" stroke="#3fd8ff" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g class="robot-asleep">
+        <path d="M66 74Q78 84 90 74M110 74Q122 84 134 74" fill="none" stroke="#3fd8ff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="100" cy="94" r="5" fill="#3fd8ff"/>
+      </g>
+    </symbol>
+    <symbol id="message" viewBox="0 0 100 100">
+      <path d="M26 4H62L84 26V88Q84 96 76 96H26Q18 96 18 88V12Q18 4 26 4Z" fill="#fff"/>
+      <path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/>
+      <path d="M31 40H60" stroke="#ff4438" stroke-width="10" stroke-linecap="round"/>
+      <path d="M30 58H71M30 70H71M30 82H54" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="images" viewBox="0 0 100 100">
+      <rect x="4" y="12" width="92" height="76" rx="12" fill="#fff"/>
+      <rect x="13" y="21" width="74" height="58" rx="5" fill="#3fd8ff"/>
+      <circle cx="68" cy="37" r="9" fill="#ffd91a"/>
+      <path d="M13 74L37 42L56 66L66 55L87 76Q86 79 82 79H18Q13 79 13 74Z" fill="#ff3d7f"/>
+    </symbol>
+    <symbol id="green-check" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#4fdc6b"/>
+      <path d="M29 52L44 67L72 35" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is a prompt?">
+
+  <section id="card-1" class="box-closed">
+    <h1>Tell the robot what to&nbsp;do</h1>
+    <button id="sleepy-robot" class="scene-button" aria-label="Tap the sleeping robot">
+      <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+        <g class="sleep-letters"><text x="296" y="84">z</text><text class="big-letter" x="334" y="58">Z</text></g>
+        <g class="hopper"><use href="#robot" x="104" y="74" width="300" height="300"/></g>
+        <g class="flying-message"><use href="#message" x="0" y="196" width="150" height="150"/></g>
+      </svg>
+    </button>
+    <p aria-live="polite">Tap it</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Prompt = what you tell the&nbsp;AI</h2>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <use href="#robot" x="150" y="110" width="260" height="260"/>
+      <g class="sent-message"><use href="#message" x="4" y="40" width="140" height="140"/></g>
+      <g class="new-duck"><use href="#duck" x="-4" y="190" width="190" height="186.8"/></g>
+    </svg>
+    <button id="send-button">Send</button>
+    <p class="quiet" aria-live="polite"></p>
+  </section>
+
+  <section id="card-3">
+    <h2>What makes it good?</h2>
+    <div class="big-paper">
+      <strong>Good prompt</strong>
+      <button class="paper-line"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#24262d"/><use href="#message" x="14" y="14" width="72" height="72"/></svg><b>What you want</b></button>
+      <button class="paper-line"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="paint-blue"><use href="#duck" x="0" y="0" width="100" height="98.33"/></g></svg><b>Who it’s for</b></button>
+      <button class="paper-line"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#images" x="0" y="0" width="100" height="100"/></svg><b>An example</b></button>
+    </div>
+    <p aria-live="polite">Tap the lines</p>
+  </section>
+
+  <section id="card-4">
+    <h2>Vague or clear?</h2>
+    <svg class="scene" viewBox="10 20 620 386" aria-hidden="true">
+      <use href="#message" x="70" y="150" width="230" height="230"/>
+      <use href="#robot" x="310" y="100" width="300" height="300"/>
+      <g class="vague-part"><text class="big-question" x="185" y="150">?</text><text class="big-question" x="330" y="130">?</text><text class="big-question" x="590" y="130">?</text></g>
+      <g class="clear-part"><use href="#green-check" x="30" y="40" width="130" height="130"/></g>
+    </svg>
+    <div class="switch">
+      <button data-side="vague" aria-pressed="false">Vague</button>
+      <button data-side="clear" aria-pressed="false">Clear</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Which prompt is better?</h2>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <use href="#robot" x="-14" y="130" width="250" height="250"/>
+      <g class="growing-button"><rect class="blue-button" x="196" y="60" width="200" height="110" rx="30"/><text class="button-word" x="296" y="131">Tap me</text></g>
+    </svg>
+    <div class="answers">
+      <button id="right-answer">Make the button big and blue</button>
+      <button id="wrong-answer">Fix it</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 0 400 400" role="img" aria-label="A happy duck and a robot with a message">
+      <circle cx="200" cy="200" r="198"/>
+      <use href="#robot" x="150" y="70" width="230" height="230"/>
+      <use href="#message" x="150" y="250" width="100" height="100"/>
+      <g class="happy-duck"><use href="#duck" x="24" y="176" width="180" height="177"/></g>
+    </svg>
+    <h2>Prompt = what you tell the&nbsp;AI</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../model/index.html">Next: What is a model?</a>
+      <button id="play-again">Play again</button>
+    </div>
+    <small>This page is not made by any AI company.</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

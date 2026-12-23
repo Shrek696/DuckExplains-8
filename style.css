@@ -1,0 +1,267 @@
+/*
+==============================================================
+    ____ ____ ____
+   / ___/ ___/ ___|
+  | |   \___ \___ \
+  | |___ ___) |__) |
+   \____|____/____/
+
+  HOW IT LOOKS: colors, sizes and movement
+==============================================================
+
+  In this file, from top to bottom:
+  1. Fonts         the two letter styles
+  2. Colors        all colors in one place
+  3. Page          the black background
+  4. Drawings      the duck and its hat
+  5. Top           the big duck, the title and Start
+  6. Lessons       one color for each lesson
+  7. Other parts + bottom line
+  8. Movement      the hopping
+  9. Big screens, and less movement
+
+  Try it: change --neon-green to #3fd8ff and reload the page.
+==============================================================
+*/
+
+@font-face {
+  font-family: "Lilita One";
+  src: url("assets/fonts/LilitaOne-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Outfit;
+  src: url("assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --black: #000;
+  --white: #fff;
+  --yellow: #ffd91a;
+  --cyan: #3fd8ff;
+  --blue: #3f8cff;
+  --pink: #ff6ec7;
+  --apricot: #ffc06b;
+  --ice-blue: #7ae7ff;
+  --candy-pink: #ff8fd0;
+  --neon-green: #9dff70;
+  --soft-purple: #c3a6ff;
+  --light-grey: #b9bcc4;
+  --duck-color: var(--yellow);
+  --hat: 0;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font: 500 17px/1.4 Outfit, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+main {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.drawings {
+  position: absolute;
+}
+
+.duck-body {
+  fill: var(--duck-color);
+  transition: fill .25s;
+}
+
+.duck-hat {
+  opacity: var(--hat);
+  transition: opacity .2s;
+}
+
+.brain-shape {
+  fill: var(--pink);
+}
+
+.extra-legs {
+  stroke: #ff8a1f;
+}
+
+.robot-asleep {
+  opacity: 0;
+}
+
+.bite-word {
+  fill: var(--black);
+  font: 400 44px "Lilita One", Outfit, sans-serif;
+  text-anchor: middle;
+}
+
+header {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 3vh, 26px);
+  margin-bottom: clamp(20px, 5vh, 44px);
+  text-align: center;
+}
+
+#big-duck {
+  width: min(64vw, 300px, 34vh);
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#big-duck svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+#big-duck[data-look="blue"] { --duck-color: var(--blue); }
+#big-duck[data-look="pink"] { --duck-color: var(--pink); --hat: 1; }
+
+#big-duck.hop svg {
+  animation: hop .45s ease-out;
+}
+
+h1 {
+  margin: 0;
+  max-width: 9em;
+  font: 400 clamp(46px, min(14vw, 11vh), 96px)/.95 "Lilita One", Outfit, sans-serif;
+  text-wrap: balance;
+}
+
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 320px);
+  min-height: 72px;
+  border-radius: 999px;
+  background: var(--neon-green);
+  color: var(--black);
+  font: 400 32px/1 "Lilita One", Outfit, sans-serif;
+  text-decoration: none;
+  transition: transform .12s;
+}
+
+.start-button:active,
+.lesson:active {
+  transform: scale(.96);
+}
+
+.lessons {
+  display: grid;
+  gap: 14px;
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 140px;
+  padding: 16px 20px;
+  border-radius: 28px;
+  color: var(--black);
+  text-decoration: none;
+  transition: transform .12s;
+}
+
+.lesson svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.lesson h2 {
+  margin: 0;
+  font: 400 clamp(27px, 7.6vw, 38px)/1.05 "Lilita One", Outfit, sans-serif;
+  text-wrap: balance;
+}
+
+.prompt-lesson { background: var(--apricot); }
+.model-lesson { background: var(--ice-blue); }
+.token-lesson { background: var(--candy-pink); }
+.agent-lesson { background: var(--neon-green); }
+.hallucination-lesson { background: var(--soft-purple); }
+
+.other-parts {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.part-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 320px);
+  min-height: 64px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 3px var(--white);
+  color: var(--white);
+  font: 400 26px/1 "Lilita One", Outfit, sans-serif;
+  text-decoration: none;
+}
+
+footer {
+  padding-top: 14px;
+  color: var(--light-grey);
+  font-size: 18px;
+  text-align: center;
+}
+
+@keyframes hop {
+  40% { transform: translateY(-26px) rotate(-5deg); }
+  70% { transform: translateY(4px) scale(1.04, .95); }
+}
+
+@media (min-width: 700px) {
+  h1 {
+    max-width: none;
+  }
+
+  .lessons {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lesson:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    grid-template-columns: 112px auto;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,578 @@
+/*
+==============================================================
+    ____ ____ ____
+   / ___/ ___/ ___|
+  | |   \___ \___ \
+  | |___ ___) |__) |
+   \____|____/____/
+
+  HOW IT LOOKS: colors, sizes and movement
+==============================================================
+
+  In this file, from top to bottom:
+  1. Fonts           the two letter styles
+  2. Colors          all colors in one place
+  3. Page + cards    one card fills the screen
+  4. Text + buttons  the parts every card uses
+  5. Duck + robot    the drawings
+  6. Card 1 to 6     the look of each screen
+  7. Home, dots, arrow
+  8. Movement        the bouncing and shaking
+  9. Phone on its side, and less movement
+
+  Try it: change --candy-pink to #ffd91a and reload the page.
+==============================================================
+*/
+
+@font-face {
+  font-family: "Lilita One";
+  src: url("../assets/fonts/LilitaOne-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Outfit;
+  src: url("../assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --black: #000;
+  --white: #fff;
+  --candy-pink: #ff8fd0;
+  --yellow: #ffd91a;
+  --cyan: #3fd8ff;
+  --grey: #24262d;
+  --light-grey: #b9bcc4;
+  --awake: 1;
+  --duck-color: var(--yellow);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  font: 500 17px/1.4 Outfit, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.drawings {
+  position: absolute;
+}
+
+#feed {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  outline: 0;
+}
+
+#feed::-webkit-scrollbar {
+  display: none;
+}
+
+section {
+  position: relative;
+  height: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vh, 28px);
+  padding: calc(20px + env(safe-area-inset-top)) clamp(36px, 8vw, 64px) calc(84px + env(safe-area-inset-bottom));
+  text-align: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+h1,
+h2 {
+  margin: 0;
+  max-width: 13em;
+  font: 400 clamp(32px, min(9.5vw, 8vh), 64px)/1.03 "Lilita One", Outfit, sans-serif;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 20px;
+}
+
+button,
+.big-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--candy-pink);
+  color: var(--black);
+  font: 700 18px/1 Outfit, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s;
+}
+
+button:active,
+.big-link:active {
+  transform: scale(.94);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.duck-body {
+  fill: var(--duck-color);
+  transition: fill .25s;
+}
+
+.scene {
+  display: block;
+  width: min(100%, 440px, 48vh);
+  height: auto;
+  overflow: visible;
+}
+
+.robot-awake,
+.robot-light {
+  opacity: var(--awake);
+}
+
+.robot-asleep {
+  opacity: calc(1 - var(--awake));
+}
+
+.hop .hopper {
+  animation: hop .4s ease-out;
+}
+
+#card-1 h1 {
+  color: var(--candy-pink);
+  font-size: clamp(44px, min(14vw, 11vh), 96px);
+  line-height: .95;
+}
+
+.scene-button {
+  width: min(100%, 440px, 46vh);
+  padding: 0;
+  border-radius: 24px;
+  background: none;
+}
+
+.scene-button .scene {
+  width: 100%;
+}
+
+.bite-word {
+  fill: var(--black);
+  font: 400 44px "Lilita One", Outfit, sans-serif;
+  text-anchor: middle;
+}
+
+.tapped .whole {
+  opacity: 0;
+}
+
+.bite,
+.save-point {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.tapped .bite {
+  transform: translate(var(--to-side), 248px) scale(.42);
+  animation: eat .9s ease-in backwards;
+}
+
+.bite:nth-of-type(2) { --apart: -28px; --to-side: 75px; }
+.bite:nth-of-type(3) { --apart: -8px; --to-side: 38px; }
+.bite:nth-of-type(4) { --apart: 12px; --to-side: -24px; }
+.bite:nth-of-type(5) { --apart: 32px; --to-side: -69px; }
+
+#card-2 .scene {
+  width: min(100%, 420px, 42vh);
+}
+
+.save-point {
+  transition: transform .45s cubic-bezier(.3, 0, .4, 1.2);
+}
+
+.save-point:nth-of-type(1) { --to-side: 48px; }
+.save-point:nth-of-type(2) { --to-side: 0px; }
+.save-point:nth-of-type(3) { --to-side: -48px; }
+
+[data-saves="1"] .save-point:nth-of-type(-n+1),
+[data-saves="2"] .save-point:nth-of-type(-n+2),
+[data-saves="3"] .save-point:nth-of-type(-n+3) {
+  transform: translate(var(--to-side), 248px) scale(.5);
+}
+
+.big-paper {
+  display: grid;
+  gap: clamp(8px, 1.6vh, 14px);
+  width: min(100%, 420px);
+  padding: clamp(14px, 2.6vh, 26px) clamp(16px, 5vw, 28px);
+  border-radius: 20px 56px 20px 20px;
+  background: var(--white);
+  color: var(--black);
+  text-align: left;
+}
+
+.big-paper strong {
+  padding-bottom: 6px;
+  border-bottom: 4px solid var(--candy-pink);
+  font: 400 34px/1.1 "Lilita One", Outfit, sans-serif;
+}
+
+.paper-line {
+  position: relative;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: clamp(52px, 9vh, 72px);
+  padding: 0 8px;
+  border-radius: 14px;
+  background: none;
+  font-size: clamp(22px, 6vw, 28px);
+  text-align: left;
+}
+
+.paper-line::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  left: 8px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 9px;
+  background: var(--light-grey);
+}
+
+.paper-line svg {
+  flex: none;
+  width: 46px;
+  height: 46px;
+}
+
+.paper-line svg,
+.paper-line b {
+  opacity: 0;
+}
+
+.paper-line.open::before {
+  opacity: 0;
+}
+
+.paper-line.open svg,
+.paper-line.open b {
+  opacity: 1;
+}
+
+.paper-line.jump svg,
+.paper-line.jump b {
+  animation: bounce .5s ease-out;
+}
+
+#card-4 .scene {
+  width: min(100% + 12px, 600px, 66vh);
+}
+
+.long-part {
+  opacity: 0;
+  transform: translateY(70px);
+}
+
+[data-side="long"] .long-part {
+  opacity: 1;
+  transform: none;
+  transition: transform .45s cubic-bezier(.2, 1.7, .4, 1), opacity .1s;
+}
+
+.switch {
+  display: flex;
+  gap: 6px;
+  width: min(100%, 360px);
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--grey);
+}
+
+.switch button {
+  flex: 1;
+  min-height: 56px;
+  background: none;
+  color: var(--white);
+  font-size: 20px;
+}
+
+.switch button[aria-pressed="true"] {
+  background: var(--candy-pink);
+  color: var(--black);
+}
+
+#card-5 {
+  gap: clamp(8px, 2vh, 24px);
+}
+
+#card-5 .scene {
+  width: min(100%, 440px, 38vh);
+}
+
+.answers {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 400px);
+}
+
+.answers button {
+  min-height: 60px;
+  background: var(--grey);
+  color: var(--white);
+}
+
+.answers .right {
+  background: var(--candy-pink);
+  color: var(--black);
+}
+
+.answers .wrong {
+  animation: shake .3s;
+}
+
+.side-by-side {
+  grid-template-columns: 1fr 1fr;
+}
+
+.word-part {
+  transition: transform .5s cubic-bezier(.2, 1.6, .4, 1);
+}
+
+.word-part:nth-of-type(1) { transform: translate(-22px, 8px) rotate(-6deg); }
+.word-part:nth-of-type(2) { transform: translateY(-12px); }
+.word-part:nth-of-type(3) { transform: translate(22px, 8px) rotate(6deg); }
+
+.box-closed .word-part {
+  transform: none;
+}
+
+#card-6 {
+  gap: clamp(8px, 2vh, 22px);
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  background: var(--candy-pink);
+  color: var(--black);
+}
+
+#card-6 .scene {
+  width: min(80%, 380px, 34vh);
+}
+
+#card-6 h2 {
+  font-size: clamp(34px, min(11vw, 8.5vh), 76px);
+}
+
+.last-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+#card-6 .big-link {
+  background: var(--black);
+  color: var(--white);
+}
+
+#card-6 button {
+  background: none;
+  box-shadow: inset 0 0 0 3px var(--black);
+}
+
+#card-6 a:focus-visible,
+#card-6 button:focus-visible {
+  outline-color: var(--white);
+}
+
+#card-6 small {
+  max-width: 34em;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.home-button {
+  position: fixed;
+  z-index: 1;
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(10px + env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--grey);
+  color: var(--white);
+}
+
+.home-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+#dots {
+  position: fixed;
+  top: 50%;
+  right: calc(14px + env(safe-area-inset-right));
+  display: grid;
+  gap: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+#dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--white);
+  opacity: .4;
+  transition: height .2s, opacity .2s;
+}
+
+#dots .on {
+  height: 28px;
+  opacity: 1;
+}
+
+#next-button {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  padding: 0;
+  background: var(--white);
+}
+
+#next-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+#next-button.ready {
+  background: var(--cyan);
+  animation: bob 1s ease-in-out infinite;
+}
+
+#next-button[hidden] {
+  display: none;
+}
+
+.happy-duck {
+  animation: bob 1.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hop {
+  40% { transform: translateY(-36px); }
+}
+
+@keyframes bounce {
+  30% { transform: translateY(-22px) rotate(-8deg) scale(1.1); }
+  60% { transform: translateY(4px) rotate(5deg); }
+}
+
+@keyframes eat {
+  0% { transform: none; }
+  30%, 45% { transform: translateX(var(--apart)); }
+  75% { transform: translate(var(--to-side), 160px) scale(.42); }
+}
+
+@keyframes shake {
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}
+
+@media (max-height: 499px) and (orientation: landscape) {
+  section {
+    min-height: 320px;
+    gap: 10px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    padding-top: 14px;
+  }
+
+  #next-button {
+    right: calc(28px + env(safe-area-inset-right));
+    left: auto;
+  }
+
+  .big-paper {
+    gap: 4px;
+    padding: 10px 22px;
+  }
+
+  .big-paper strong {
+    padding-bottom: 2px;
+    font-size: 24px;
+  }
+
+  .paper-line {
+    min-height: 44px;
+  }
+
+  .paper-line svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .answers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #card-5 .scene {
+    width: 44vh;
+  }
+
+  #card-6 .scene {
+    width: 32vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

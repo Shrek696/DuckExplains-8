@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Top           the big duck, the title and Start
+  4. Lessons       one card for each lesson
+  5. Other parts   the buttons to part 1, 2, 3, 4, 5, 6 and 7
+  6. Bottom line   free, no download, no account
+
+  Try it: change "Start" to "Go!" and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="AI words explained for people who hate reading. Tap, swipe, done.">
+  <meta name="theme-color" content="#000000">
+  <title>DuckExplains 8: AI for TikTok brains</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+      <g class="duck-hat">
+        <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#ff3d7f"/>
+        <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="140" cy="-19" r="8" fill="#fff"/>
+      </g>
+    </symbol>
+
+    <symbol id="robot" viewBox="0 0 200 200">
+      <path d="M100 34V14" stroke="#7d8798" stroke-width="8" stroke-linecap="round"/>
+      <circle class="robot-light" cx="100" cy="13" r="10" fill="#4fdc6b"/>
+      <path d="M44 142Q20 148 22 172M156 142Q180 148 178 172" fill="none" stroke="#7d8798" stroke-width="13" stroke-linecap="round"/>
+      <path d="M76 176V190M124 176V190" stroke="#7d8798" stroke-width="18" stroke-linecap="round"/>
+      <rect x="48" y="118" width="104" height="66" rx="16" fill="#c9d1dc"/>
+      <path d="M48 162C80 170 120 170 152 162V168Q152 184 136 184H64Q48 184 48 168Z" fill="#000" opacity=".17"/>
+      <circle cx="100" cy="146" r="11" fill="#ffd91a"/>
+      <path d="M24 66V90M176 66V90" stroke="#7d8798" stroke-width="13" stroke-linecap="round"/>
+      <rect x="32" y="32" width="136" height="92" rx="26" fill="#c9d1dc"/>
+      <rect x="46" y="48" width="108" height="60" rx="18" fill="#0b0d14"/>
+      <g class="robot-awake">
+        <circle cx="78" cy="72" r="11" fill="#3fd8ff"/>
+        <circle cx="122" cy="72" r="11" fill="#3fd8ff"/>
+        <path d="M82 92Q100 104 118 92" fill="none" stroke="#3fd8ff" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g class="robot-asleep">
+        <path d="M66 74Q78 84 90 74M110 74Q122 84 134 74" fill="none" stroke="#3fd8ff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="100" cy="94" r="5" fill="#3fd8ff"/>
+      </g>
+    </symbol>
+    <symbol id="message" viewBox="0 0 100 100">
+      <path d="M26 4H62L84 26V88Q84 96 76 96H26Q18 96 18 88V12Q18 4 26 4Z" fill="#fff"/>
+      <path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/>
+      <path d="M31 40H60" stroke="#ff4438" stroke-width="10" stroke-linecap="round"/>
+      <path d="M30 58H71M30 70H71M30 82H54" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="brain" viewBox="0 0 100 84">
+      <path class="brain-shape" d="M50 10C42 0 26 2 22 12C10 12 4 24 9 33C0 40 2 56 13 60C14 72 28 80 38 75C43 80 48 78 50 74C52 78 57 80 62 75C72 80 86 72 87 60C98 56 100 40 91 33C96 24 90 12 78 12C74 2 58 0 50 10Z"/>
+      <path d="M50 12V73M22 24C32 21 38 28 35 37M15 45C24 40 33 46 31 55M37 64C37 58 41 55 46 56M78 24C68 21 62 28 65 37M85 45C76 40 67 46 69 55M63 64C63 58 59 55 54 56" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" opacity=".3"/>
+    </symbol>
+    <clipPath id="above-eyes"><path d="M0 -10H200V47H0Z"/></clipPath>
+    <clipPath id="below-eyes"><path d="M0 47H200V200H0Z"/></clipPath>
+    <g id="robot-top" clip-path="url(#above-eyes)"><use href="#robot" width="200" height="200"/></g>
+    <g id="robot-bottom" clip-path="url(#below-eyes)"><use href="#robot" width="200" height="200"/></g>
+    <symbol id="open-robot" viewBox="0 -40 200 240">
+      <use href="#brain" x="45" y="-22" width="110" height="92"/>
+      <use href="#robot-bottom"/>
+    </symbol>
+    <symbol id="pieces" viewBox="0 0 240 90">
+      <rect x="2" y="14" width="84" height="66" rx="12" fill="#fff"/>
+      <rect x="94" y="6" width="84" height="66" rx="12" fill="#ffd91a"/>
+      <rect x="186" y="16" width="52" height="66" rx="12" fill="#fff"/>
+      <text class="bite-word" x="44" y="61">Qu</text>
+      <text class="bite-word" x="136" y="53">ac</text>
+      <text class="bite-word" x="212" y="63">k</text>
+    </symbol>
+    <g id="toolbox-tools">
+      <path d="M34 62V22" stroke="#b9bcc4" stroke-width="9" stroke-linecap="round"/>
+      <path d="M24 6V18Q24 26 34 26Q44 26 44 18V6" fill="none" stroke="#b9bcc4" stroke-width="8" stroke-linecap="round"/>
+      <path d="M84 62V34" stroke="#b9bcc4" stroke-width="7"/>
+      <rect x="76" y="2" width="16" height="36" rx="7" fill="#ffd91a"/>
+    </g>
+    <g id="toolbox-lid">
+      <path d="M42 28V18Q42 10 50 10H70Q78 10 78 18V28" fill="none" stroke="#b9bcc4" stroke-width="8"/>
+      <path d="M4 48V38Q4 26 16 26H104Q116 26 116 38V48Z" fill="#ff6a5f"/>
+    </g>
+    <g id="toolbox-base">
+      <path d="M4 48H116V90Q116 100 106 100H14Q4 100 4 90Z" fill="#ff4438"/>
+      <path d="M4 84C40 90 80 90 116 84V90Q116 100 106 100H14Q4 100 4 90Z" fill="#000" opacity=".17"/>
+      <rect x="50" y="42" width="20" height="22" rx="5" fill="#ffd91a"/>
+    </g>
+    <symbol id="four-legs" viewBox="0 -26 240 290">
+      <path d="M70 176V250H90M146 176V250H166" fill="none" stroke="#ff8a1f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="extra-legs" d="M108 180V250H128M184 160V250H204" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#duck" y="-26" width="240" height="236"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+
+  <header>
+    <button id="big-duck" aria-label="Tap the duck">
+      <svg viewBox="0 -26 240 236" aria-hidden="true"><use href="#duck" y="-26" width="240" height="236"/></svg>
+    </button>
+    <h1>AI for TikTok brains</h1>
+    <a class="start-button" href="prompt/index.html">Start</a>
+  </header>
+
+  <nav class="lessons" aria-label="Lessons">
+    <a class="lesson prompt-lesson" href="prompt/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <use href="#robot" x="150" y="-10" width="250" height="250"/>
+        <use href="#message" x="0" y="140" width="190" height="190"/>
+      </svg>
+      <h2>1. What is a prompt?</h2>
+    </a>
+    <a class="lesson model-lesson" href="model/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <use href="#open-robot" x="70" y="-26" width="290" height="348"/>
+      </svg>
+      <h2>2. What is a model?</h2>
+    </a>
+    <a class="lesson token-lesson" href="token/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <use href="#pieces" x="20" y="-16" width="370" height="139"/>
+        <use href="#duck" x="92" y="130" width="214" height="210.4"/>
+      </svg>
+      <h2>3. What is a token?</h2>
+    </a>
+    <a class="lesson agent-lesson" href="agent/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <use href="#robot" x="140" y="-10" width="260" height="260"/>
+        <g transform="translate(0 176) scale(1.6)"><use href="#toolbox-base"/><use href="#toolbox-lid"/></g>
+      </svg>
+      <h2>4. What is an agent?</h2>
+    </a>
+    <a class="lesson hallucination-lesson" href="hallucination/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <use href="#four-legs" x="56" y="-10" width="290" height="350.4"/>
+      </svg>
+      <h2>5. Why does AI make things&nbsp;up?</h2>
+    </a>
+  </nav>
+
+  <div class="other-parts">
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains/">Part 1</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-2/">Part 2</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-3/">Part 3</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-4/">Part 4</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-5/">Part 5</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-6/">Part 6</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-7/">Part 7</a>
+  </div>
+
+  <footer>Free. No download. No account.</footer>
+
+</main>
+
+</body>
+</html>
