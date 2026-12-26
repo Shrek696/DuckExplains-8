@@ -101,6 +101,7 @@ In any modern browser. Nothing to download.
 - [Part 14](https://shrek696.github.io/DuckExplains-14/): how programs remember things
 - [Part 15](https://shrek696.github.io/DuckExplains-15/): how programming languages work
 - [Part 16](https://shrek696.github.io/DuckExplains-16/): how code becomes an app
+- [Part 17](https://shrek696.github.io/DuckExplains-17/): how websites talk to servers
 
 ---
 
