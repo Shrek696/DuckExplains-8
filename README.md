@@ -105,6 +105,7 @@ In any modern browser. Nothing to download.
 - [Part 18](https://shrek696.github.io/DuckExplains-18/): how databases work
 - [Part 19](https://shrek696.github.io/DuckExplains-19/): how the internet works
 - [Part 21](https://shrek696.github.io/DuckExplains-21/): cybersecurity, assets, threats, vulnerabilities and risk
+- [Part 22](https://shrek696.github.io/DuckExplains-22/): malware, viruses, Trojans, ransomware and spyware
 
 ---
 
